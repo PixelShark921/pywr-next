@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo" # See documentation for possible values
+    directory: "/" # Location of package manifests
+    schedule:
+      interval: "weekly"
+    groups:
+      digest:
+        patterns:
+          - "digest*"
+          - "md-5*"
+          - "sha*"
+      rand:
+        patterns:
+          - "rand*"
+      strum:
+        patterns:
+          - "strum*"
+      minor-patch:
+        update-types:
+          - "patch"
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-patch:
+        update-types:
+          - "patch"
+  - package-ecosystem: "github-actions"
+    # Workflow files stored in the
+    # default location of `.github/workflows`
+    directory: "/"
+    schedule:
+      interval: "weekly"
